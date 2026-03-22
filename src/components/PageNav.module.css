@@ -1,0 +1,50 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.nav a:link,
+.nav a:visited {
+  text-decoration: none;
+  color: #f8fafc;
+  font-size: 1.15rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav a:hover,
+.nav a:active {
+  color: #f59e0b; /* Accent amber */
+}
+
+/* CSS Modules feature */
+.nav a:global(.active) {
+  color: #10b981; /* Brand green */
+}
+
+a.ctaLink:link,
+a.ctaLink:visited {
+  background-color: #10b981;
+  color: #020617;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+}
+
+a.ctaLink:hover,
+a.ctaLink:active {
+  background-color: #059669;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+}
