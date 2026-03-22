@@ -48,7 +48,7 @@
 ### Installation
 
 ```bash
-git clone https://github.com/sami-dev-dz/globelog.git
+git clone https://github.com/sami-dev-dz/GlobeLog.git
 cd globelog
 npm install
 ```
