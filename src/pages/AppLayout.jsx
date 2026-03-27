@@ -8,13 +8,40 @@ function AppLayout() {
   const containerRef = useRef(null);
 
   useLayoutEffect(() => {
-    let ctx = gsap.context(() => {
-      // Sidebar slides in from left
-      gsap.from(".app-sidebar", { x: -60, opacity: 0, duration: 0.9, ease: "power3.out" });
-      // Map fades in
-      gsap.from(".app-map-container", { opacity: 0, duration: 1.2, delay: 0.3 });
-    }, containerRef);
-    return () => ctx.revert();
+    let mm = gsap.matchMedia();
+
+    mm.add("(min-width: 901px)", () => {
+      // Desktop: Sidebar from left
+      gsap.from(".app-sidebar", {
+        x: -100,
+        opacity: 0,
+        duration: 1,
+        ease: "power4.out"
+      });
+      gsap.from(".app-map-container", {
+        opacity: 0,
+        scale: 1.05,
+        duration: 1.5,
+        delay: 0.2
+      });
+    });
+
+    mm.add("(max-width: 900px)", () => {
+      // Mobile: Sidebar from bottom
+      gsap.from(".app-sidebar", {
+        y: 100,
+        opacity: 0,
+        duration: 1,
+        ease: "power4.out"
+      });
+      gsap.from(".app-map-container", {
+        y: -50,
+        opacity: 0,
+        duration: 1.2
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   return (

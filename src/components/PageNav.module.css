@@ -3,48 +3,95 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 0;
+  position: relative;
+  z-index: 1000;
 }
 
 .nav ul {
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 3rem;
+  gap: clamp(1.5rem, 3vw, 3rem);
 }
 
 .nav a:link,
 .nav a:visited {
   text-decoration: none;
   color: #f8fafc;
-  font-size: 1.15rem;
+  font-size: var(--fs-base);
   font-weight: 500;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: var(--transition-smooth);
 }
 
 .nav a:hover,
 .nav a:active {
-  color: #f59e0b; /* Accent amber */
+  color: var(--color-brand--1);
 }
 
-/* CSS Modules feature */
 .nav a:global(.active) {
-  color: #10b981; /* Brand green */
+  color: var(--color-brand--2);
 }
 
-a.ctaLink:link,
-a.ctaLink:visited {
-  background-color: #10b981;
-  color: #020617;
-  padding: 0.75rem 2rem;
+.ctaLink:link,
+.ctaLink:visited {
+  background-color: var(--color-brand--2);
+  color: #020617 !important;
+  padding: 0.6rem 2rem;
   border-radius: 50px;
   font-weight: 700;
   box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
 }
 
-a.ctaLink:hover,
-a.ctaLink:active {
+.ctaLink:hover,
+.ctaLink:active {
   background-color: #059669;
-  color: #ffffff;
+  color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.mobileToggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #f8fafc;
+  cursor: pointer;
+  z-index: 1001;
+  transition: var(--transition-smooth);
+}
+
+@media (max-width: 600px) {
+  .mobileToggle {
+    display: block;
+  }
+
+  .nav ul {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(2, 6, 23, 0.95);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 3rem;
+    padding: 2rem;
+    transform: translateY(-100%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .nav ul.show {
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .nav a:link,
+  .nav a:visited {
+    font-size: var(--fs-xl);
+  }
 }
