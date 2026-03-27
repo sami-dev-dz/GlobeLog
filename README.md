@@ -15,14 +15,13 @@
 
 ## 🌍 Overview
 
-**GlobeLog** is a sophisticated, interactive map tracking application built with modern React. It allows users to document and visualize the places they've visited across the globe. Powered by Pigeon Maps for blazing-fast rendering and an ultra-polished glassmorphism UI, GlobeLog offers a premium experience with fluid GSAP animations and native light/dark mode support.
+**GlobeLog** is a sophisticated, interactive map tracking application built with modern React. It allows users to document and visualize the places they've visited across the globe. Powered by Pigeon Maps for blazing-fast rendering and an ultra-polished glassmorphism UI, GlobeLog offers a premium experience with fluid GSAP animations.
 
 ## 🚀 Key Features
 
 *   **Interactive Map:** Click anywhere on the map to add a destination via reverse geocoding.
 *   **Premium UI/UX:** Glassmorphism sidebar built entirely in pure Vanilla CSS (no Tailwind).
 *   **GSAP Animations:** Staggered reveals, smooth route transitions, and hover micro-interactions.
-*   **Light / Dark Mode:** Smooth animated theme switching with persistent toggle.
 *   **Fully Responsive:** Mobile-first layout — sidebar and map stack cleanly on all screen sizes.
 *   **Performance First:** `useMemo`, `useCallback`, `React.memo`, lazy-loaded routes, and `useReducer`-based state management.
 *   **Inline SVG Graphics:** All icons and illustrations are inline SVG — no external image dependencies.

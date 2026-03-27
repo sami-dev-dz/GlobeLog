@@ -3,29 +3,29 @@ html {
 }
 
 :root {
-  /* Premium Design Tokens - Fluid & Dynamic */
-  --color-bg-primary: #f8fafc; /* Ultra-light slate */
-  --color-bg-secondary: rgba(255, 255, 255, 0.75);
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-accent: #0284c7; /* Sky 600 */
-  --color-accent-hover: #0369a1;
-  --color-border: rgba(15, 23, 42, 0.08);
-  --color-shadow: rgba(0, 0, 0, 0.04);
+  /* Permanent Premium Dark Theme Design Tokens */
+  --color-bg-primary: #020617; /* Deep Indigo-Slate */
+  --color-bg-secondary: rgba(15, 23, 42, 0.75);
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-accent: #fbbf24; /* Amber 400 */
+  --color-accent-hover: #f59e0b;
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-shadow: rgba(0, 0, 0, 0.4);
 
-  --color-brand--1: #f59e0b; /* Amber */
-  --color-brand--2: #10b981; /* Emerald */
+  --color-brand--1: #fbbf24;
+  --color-brand--2: #10b981;
 
-  --color-dark--0: #1e293b;
-  --color-dark--1: #334155;
-  --color-dark--2: #475569;
-  --color-light--1: #94a3b8;
-  --color-light--2: #e2e8f0;
-  --color-light--3: #f1f5f9;
+  --color-dark--0: #0f172a;
+  --color-dark--1: #1e293b;
+  --color-dark--2: #334155;
+  --color-light--1: #64748b;
+  --color-light--2: #94a3b8;
+  --color-light--3: #cbd5e1;
   
-  --glass-bg: rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(255, 255, 255, 0.3);
-  --glass-blur: blur(14px);
+  --glass-bg: rgba(15, 23, 42, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-blur: blur(16px);
   
   --font-main: 'Outfit', sans-serif;
   --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -42,20 +42,6 @@ html {
   --fs-4xl: clamp(2.5rem, 2rem + 3.5vw, 5rem);
 }
 
-[data-theme='dark'] {
-  --color-bg-primary: #020617; /* Deepest Indigo-Slate */
-  --color-bg-secondary: rgba(15, 23, 42, 0.7);
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #94a3b8;
-  --color-accent: #fbbf24; /* Warm Amber */
-  --color-accent-hover: #f59e0b;
-  --color-border: rgba(255, 255, 255, 0.05);
-  --color-shadow: rgba(0, 0, 0, 0.3);
-  
-  --glass-bg: rgba(15, 23, 42, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.04);
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -67,7 +53,7 @@ body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   min-height: 100vh;
-  transition: background-color 0.5s var(--transition-smooth), color 0.5s var(--transition-smooth);
+  transition: var(--transition-smooth);
   overflow-x: hidden;
   line-height: 1.6;
   font-size: var(--fs-base);
@@ -154,6 +140,7 @@ input:focus-visible, button:focus-visible {
   height: 100%;
   position: relative;
   z-index: 5;
+  touch-action: none; /* Crucial for Pigeon Maps gestures on mobile */
 }
 
 /* Scrollbar styling */
@@ -171,16 +158,13 @@ input:focus-visible, button:focus-visible {
   background: var(--color-text-secondary);
 }
 
-/* Leaflet Map Overrides to match theme */
+/* Leaflet Map Overrides - Dark Style */
 .leaflet-container {
-  background-color: var(--color-bg-primary) !important;
+  background-color: #0c111c !important;
 }
 
-[data-theme='dark'] .leaflet-tile {
+.leaflet-tile {
   filter: hue-rotate(180deg) invert(100%) opacity(0.8);
-}
-[data-theme='dark'] .leaflet-container {
-  background-color: #0c111c !important;
 }
 
 .leaflet-popup-content-wrapper {
@@ -252,7 +236,7 @@ input:focus-visible, button:focus-visible {
   color: var(--color-dark--0);
 }
 
-/* Ambient Background blobs - Premium version */
+/* Ambient Background blobs - Fixed Premium Style */
 .ambient-bg {
   position: fixed;
   top: 0;
@@ -267,13 +251,24 @@ input:focus-visible, button:focus-visible {
   position: absolute;
   border-radius: 50%;
   filter: blur(100px);
-  opacity: 0.4;
+  opacity: 0.15;
   animation: float 25s infinite alternate ease-in-out;
 }
-[data-theme='light'] .ambient-blob:nth-child(1) { background: linear-gradient(135deg, #0ea5e9, #38bdf8); width: 60vw; height: 60vw; top: -15%; left: -10%; }
-[data-theme='light'] .ambient-blob:nth-child(2) { background: linear-gradient(135deg, #10b981, #34d399); width: 40vw; height: 40vw; bottom: -5%; right: -10%; opacity: 0.3; }
-[data-theme='dark'] .ambient-blob:nth-child(1) { background: #0369a1; width: 60vw; height: 60vw; top: -15%; left: -10%; opacity: 0.15; }
-[data-theme='dark'] .ambient-blob:nth-child(2) { background: #065f46; width: 40vw; height: 40vw; bottom: -5%; right: -10%; opacity: 0.1; }
+.ambient-blob:nth-child(1) { 
+  background: #0ea5e9; 
+  width: 60vw; 
+  height: 60vw; 
+  top: -15%; 
+  left: -10%; 
+}
+.ambient-blob:nth-child(2) { 
+  background: #10b981; 
+  width: 40vw; 
+  height: 40vw; 
+  bottom: -5%; 
+  right: -10%; 
+  opacity: 0.1; 
+}
 
 @keyframes float {
   0% { transform: translate(0, 0) scale(1) rotate(0deg); }

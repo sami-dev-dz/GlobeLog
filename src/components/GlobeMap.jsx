@@ -81,11 +81,15 @@ function GlobeMap() {
       <Map 
         center={mapPosition} 
         zoom={zoom} 
+        dpr={window.devicePixelRatio >= 2 ? 2 : 1}
         onBoundsChanged={({ center, zoom }) => { 
           setMapPosition(center); 
           setZoom(zoom); 
         }}
         onClick={handleMapClick}
+        touchEvents={true}
+        mouseEvents={true}
+        zoomSnap={true}
       >
         {markerLayer}
       </Map>

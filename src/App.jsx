@@ -5,7 +5,6 @@ import { PlacesProvider } from "./contexts/PlacesContext";
 import { AuthProvider } from "./contexts/MockAuthContext";
 import ProtectedRoute from "./pages/ProtectedRoute";
 import ErrorBoundary from "./components/ErrorBoundary";
-import ThemeToggle from "./components/ThemeToggle";
 
 import PlacesList from "./components/PlacesList";
 import RegionsList from "./components/RegionsList";
@@ -37,7 +36,6 @@ function App() {
         <PlacesProvider>
           <BrowserRouter>
             <Suspense fallback={<SpinnerFullPage />}>
-              <ThemeToggle />
               <Routes>
                 <Route index element={<Homepage />} />
                 <Route path="product" element={<Product />} />
